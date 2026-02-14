@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Letter 💌</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="hearts-container"></div>
+    
+   
+
+    <div class="container">
+        <header class="header">
+            <h1 class="title">A Love Letter For You</h1>
+            <p class="subtitle">Words from my heart 💝</p>
+        </header>
+
+        <section class="love-letter-section">
+            <div class="letter-box">
+                <div class="letter-icon">📝</div>
+                <div class="letter-content-full">
+                    <h2>My Dearest,</h2>
+                    
+                    <p>From the moment I met you, my life changed in the most beautiful way possible. 
+                    Every single day with you feels like a dream come true. Your smile brightens my 
+                    darkest days, your laugh is my favorite sound in the world, and your love is my 
+                    greatest treasure.</p>
+
+                    <p>I want you to know how much you mean to me. You are not just my love, you are my best friend, 
+                    my inspiration, and my reason to smile every morning. The way you care about me, the way you 
+                    listen to my problems, and the way you support my dreams means everything to me.</p>
+
+                    <p>Every moment we share together is precious. Whether it's a simple conversation, a warm hug, 
+                    or just sitting together in silence, I treasure it all. You make every moment special just by 
+                    being there.</p>
+
+                    <p>I love the way you laugh, the way you think, the way you surprise me with those little 
+                    gestures of kindness. I love your strength, your beauty, and your pure heart. I love you for 
+                    who you are, and I cannot imagine my life without you.</p>
+
+                    <p>Thank you for choosing me, for believing in us, and for making every day an adventure. 
+                    Thank you for your unconditional love and support. Thank you for being the most amazing 
+                    person I could ever ask for.</p>
+
+                    <p>I promise to love you with all my heart, to support your dreams, to make you smile even 
+                    on your darkest days, and to be there for you always. You are my forever.</p>
+
+                    <p>Forever yours,<br>
+                    With all my love ❤️<br>
+                    Your Love 💕</p>
+                </div>
+            </div>
+
+            <div class="interactive-section">
+                <h3>Express Your Love</h3>
+                <div class="love-expressions">
+                    <button class="love-btn" onclick="revealMessage('I love you more every day! 💕')">💌</button>
+                    <button class="love-btn" onclick="revealMessage('You are my soulmate! 👼')">👼</button>
+                    <button class="love-btn" onclick="revealMessage('Forever is not long enough! ♾️')">♾️</button>
+                    <button class="love-btn" onclick="revealMessage('You complete me! 💖')">💖</button>
+                </div>
+                <div id="revealedMessage" class="revealed-message"></div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Made with love and code on Valentine's Day 💕</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function revealMessage(message) {
+            const display = document.getElementById('revealedMessage');
+            display.innerHTML = '<div class="msg-box">' + message + '</div>';
+        }
+    </script>
+</body>
+</html>

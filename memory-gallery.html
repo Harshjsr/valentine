@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Gallery 📸</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="hearts-container"></div>
+    
+   
+
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Our Beautiful Memories</h1>
+            <p class="subtitle">Moments that matter most 📸</p>
+        </header>
+
+        <section class="gallery-section">
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="image-number">1</div>
+                    </div>
+                    <div class="memory-info">
+                        <h3>First Meeting</h3>
+                        <p>The day that changed my life forever</p>
+                        <button class="btn-small" onclick="showMemoryStory('The day we met was magical. I remember how you smiled, and I knew right then that you were special. My heart skipped a beat!')">📖 Story</button>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <div class="image-number">2</div>
+                    </div>
+                    <div class="memory-info">
+                        <h3>Our First Kiss</h3>
+                        <p>A moment we will never forget</p>
+                        <button class="btn-small" onclick="showMemoryStory('That kiss was perfect. In that moment, everything else disappeared, and it was just you and me. I felt like I was floating on cloud nine!')">📖 Story</button>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <div class="image-number">3</div>
+                    </div>
+                    <div class="memory-info">
+                        <h3>Adventure Time</h3>
+                        <p>Exploring the world together</p>
+                        <button class="btn-small" onclick="showMemoryStory('Every adventure with you is unforgettable. Whether it is a road trip or a simple walk, being with you makes everything fun!')">📖 Story</button>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <div class="image-number">4</div>
+                    </div>
+                    <div class="memory-info">
+                        <h3>Best Moments</h3>
+                        <p>Laughs, hugs, and happiness</p>
+                        <button class="btn-small" onclick="showMemoryStory('Every laugh with you is genuine. Every hug from you feels like home. These are the moments I live for!')">📖 Story</button>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <div class="image-number">5</div>
+                    </div>
+                    <div class="memory-info">
+                        <h3>Rainy Days</h3>
+                        <p>Cozy cuddles and movie nights</p>
+                        <button class="btn-small" onclick="showMemoryStory('I love rainy days with you. Curled up together under the blanket, watching movies, and just enjoying each other\'s company. Pure bliss!')">📖 Story</button>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);">
+                        <div class="image-number">6</div>
+                    </div>
+                    <div class="memory-info">
+                        <h3>Sunset Magic</h3>
+                        <p>Golden hour with you</p>
+                        <button class="btn-small" onclick="showMemoryStory('Watching the sunset with you is the most beautiful thing. Your silhouette against the golden sky... that image will stay with me forever!')">📖 Story</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="storyBox" class="story-box hidden">
+                <div class="story-content">
+                    <button class="close-btn" onclick="closeStory()">✕</button>
+                    <h3>Memory Story</h3>
+                    <p id="storyText"></p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Made with love and code on Valentine's Day 💕</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function showMemoryStory(story) {
+            document.getElementById('storyText').textContent = story;
+            document.getElementById('storyBox').classList.remove('hidden');
+        }
+
+        function closeStory() {
+            document.getElementById('storyBox').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

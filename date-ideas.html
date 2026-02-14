@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Ideas 🍷</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="hearts-container"></div>
+    
+  
+
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Date Ideas</h1>
+            <p class="subtitle">Creative ways to spend time together 💑</p>
+        </header>
+
+        <section class="ideas-section">
+            <div class="ideas-grid">
+                <div class="idea-card" onclick="toggleDetails(this)">
+                    <div class="idea-icon">🍽️</div>
+                    <h3>Romantic Dinner</h3>
+                    <p>Cook a special meal at home</p>
+                    <div class="idea-details hidden">
+                        <p>Prepare your favorite dishes, set up candles, dim the lights, and enjoy a cozy dinner together. You could even cook together and make it a fun activity!</p>
+                        <p><strong>Tips:</strong> Cook her favorite meal, dress up, use music and candles to set the mood.</p>
+                    </div>
+                </div>
+
+                <div class="idea-card" onclick="toggleDetails(this)">
+                    <div class="idea-icon">🎬</div>
+                    <h3>Movie Marathon</h3>
+                    <p>Watch your favorite movies together</p>
+                    <div class="idea-details hidden">
+                        <p>Create a cozy movie night at home with blankets, snacks, and hot chocolate. Watch movies that you both love or try something new together.</p>
+                        <p><strong>Tips:</strong> Pick movies you both enjoy, prepare popcorn and candy, create a comfortable cozy corner.</p>
+                    </div>
+                </div>
+
+                <div class="idea-card" onclick="toggleDetails(this)">
+                    <div class="idea-icon">🌅</div>
+                    <h3>Sunrise/Sunset</h3>
+                    <p>Watch the sky change colors together</p>
+                    <div class="idea-details hidden">
+                        <p>Wake up early or head out in the evening to watch a beautiful sunrise or sunset. Bring a blanket, pillows, and maybe some snacks to make it extra special.</p>
+                        <p><strong>Tips:</strong> Find a scenic location, bring a camera, pack some treats, hold hands and enjoy the moment.</p>
+                    </div>
+                </div>
+
+                <div class="idea-card" onclick="toggleDetails(this)">
+                    <div class="idea-icon">🎨</div>
+                    <h3>Paint & Create</h3>
+                    <p>Do an art project together</p>
+                    <div class="idea-details hidden">
+                        <p>Grab some paints, canvas, or craft supplies and create something together. Don't worry about being perfect – the fun is in the process!</p>
+                        <p><strong>Tips:</strong> Play music while creating, make it playful and fun, keep your creations as memories.</p>
+                    </div>
+                </div>
+
+                <div class="idea-card" onclick="toggleDetails(this)">
+                    <div class="idea-icon">🚶</div>
+                    <h3>Nature Walk</h3>
+                    <p>Explore nature together and enjoy the outdoors</p>
+                    <div class="idea-details hidden">
+                        <p>Go for a peaceful walk in a park, forest, or by the beach. Enjoy nature, talk, and capture beautiful moments together.</p>
+                        <p><strong>Tips:</strong> Choose a scenic route, pack water and snacks, take photos, enjoy the tranquility together.</p>
+                    </div>
+                </div>
+
+                <div class="idea-card" onclick="toggleDetails(this)">
+                    <div class="idea-icon">💃</div>
+                    <h3>Dance Night</h3>
+                    <p>Dance together to your favorite songs</p>
+                    <div class="idea-details hidden">
+                        <p>Create a playlist of songs you both love and have a dance party! Slow dance, jump around, laugh, and just have fun together.</p>
+                        <p><strong>Tips:</strong> Mix slow and fun songs, dress up a little, light some candles, remember to laugh together.</p>
+                    </div>
+                </div>
+
+                <div class="idea-card" onclick="toggleDetails(this)">
+                    <div class="idea-icon">🎮</div>
+                    <h3>Game Night</h3>
+                    <p>Play board games or video games together</p>
+                    <div class="idea-details hidden">
+                        <p>Pick your favorite games and have a friendly competition. Whether it's board games, video games, or card games – make it fun and playful!</p>
+                        <p><strong>Tips:</strong> Pick games you both enjoy, make bets for funny prizes, laugh together, enjoy the friendly competition.</p>
+                    </div>
+                </div>
+
+                <div class="idea-card" onclick="toggleDetails(this)">
+                    <div class="idea-icon">☕</div>
+                    <h3>Café Date</h3>
+                    <p>Explore a new café and enjoy hot drinks</p>
+                    <div class="idea-details hidden">
+                        <p>Find a cozy café, order your favorite beverages, and just spend time talking. Try cafés you've never been to before!</p>
+                        <p><strong>Tips:</strong> Try new drinks, have deep conversations, bring a book to read together, enjoy the cozy atmosphere.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Made with love and code on Valentine's Day 💕</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function toggleDetails(card) {
+            const details = card.querySelector('.idea-details');
+            details.classList.toggle('hidden');
+            card.classList.toggle('expanded');
+        }
+    </script>
+</body>
+</html>

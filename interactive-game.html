@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Game 🎮</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="hearts-container"></div>
+    
+
+
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Love Games</h1>
+            <p class="subtitle">Have fun with interactive love games 🎮</p>
+        </header>
+
+        <section class="games-section">
+            <!-- Guess the Emoji Game -->
+            <div class="game-card">
+                <h3>Emoji Love Game</h3>
+                <p>Guess the emoji based on the love description!</p>
+                <div id="emojiGame" class="game-container">
+                    <div class="game-question">
+                        <p id="emojiQuestion"></p>
+                    </div>
+                    <div class="emoji-options" id="emojiOptions"></div>
+                    <button class="btn" onclick="nextEmojiGame()">Next Question</button>
+                    <p id="emojiScore" class="game-score"></p>
+                </div>
+            </div>
+
+            <!-- Heart Clicker Game -->
+            <div class="game-card">
+                <h3>Heart Clicker</h3>
+                <p>Click as many hearts as you can in 10 seconds!</p>
+                <div class="game-container">
+                    <div class="heart-clicker-area" id="heartClickerArea">
+                        <button class="clicker-heart" onclick="clickHeart(event)">❤️</button>
+                    </div>
+                    <p id="clickerScore">Score: 0</p>
+                    <button class="btn" id="clickerBtn" onclick="startHeartClicker()">Start Game</button>
+                    <p id="clickerTime">Time: 10s</p>
+                </div>
+            </div>
+
+            <!-- Memory Card Game -->
+            <div class="game-card">
+                <h3>Love Memory Game</h3>
+                <p>Match the love emoji pairs!</p>
+                <div class="game-container">
+                    <div class="memory-grid" id="memoryGrid"></div>
+                    <p id="memoryScore">Matches: 0/6</p>
+                    <button class="btn" onclick="startMemoryGame()">Reset Game</button>
+                </div>
+            </div>
+
+            <!-- Choice Game -->
+            <div class="game-card">
+                <h3>Love Questions</h3>
+                <p>Answer these fun love questions!</p>
+                <div class="game-container">
+                    <p id="choiceQuestion" class="choice-question"></p>
+                    <div class="choice-buttons" id="choiceButtons"></div>
+                    <p id="choiceResponse" class="choice-response"></p>
+                    <button class="btn" onclick="nextChoiceQuestion()" id="nextChoiceBtn">Next Question</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Made with love and code on Valentine's Day 💕</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Emoji Game
+        const emojiQuestions = [
+            { question: "When I see you smile", emoji: "😊", options: ["😊", "😢", "😡"] },
+            { question: "My heart when I'm with you", emoji: "❤️", options: ["❤️", "💔", "💚"] },
+            { question: "How I feel about you", emoji: "😍", options: ["😍", "😐", "😒"] },
+            { question: "Our love is", emoji: "🔥", options: ["🔥", "❄️", "💨"] },
+            { question: "You make me", emoji: "😂", options: ["😂", "😭", "😴"] }
+        ];
+
+        let emojiIndex = 0;
+        let emojiScore = 0;
+
+        function startEmojiGame() {
+            emojiIndex = 0;
+            emojiScore = 0;
+            showEmojiQuestion();
+        }
+
+        function showEmojiQuestion() {
+            const q = emojiQuestions[emojiIndex];
+            document.getElementById('emojiQuestion').textContent = q.question;
+            document.getElementById('emojiScore').textContent = `Score: ${emojiScore}/${emojiQuestions.length}`;
+            
+            const optionsContainer = document.getElementById('emojiOptions');
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach(emoji => {
+                const btn = document.createElement('button');
+                btn.className = 'emoji-option-btn';
+                btn.textContent = emoji;
+                btn.onclick = () => selectEmoji(emoji, q.emoji);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectEmoji(selected, correct) {
+            if (selected === correct) {
+                emojiScore++;
+                alert('✨ Correct! You know love! ✨');
+            } else {
+                alert('❌ The answer was ' + correct);
+            }
+        }
+
+        function nextEmojiGame() {
+            emojiIndex++;
+            if (emojiIndex < emojiQuestions.length) {
+                showEmojiQuestion();
+            } else {
+                alert(`🎉 Game Over! You scored ${emojiScore}/${emojiQuestions.length}!`);
+                startEmojiGame();
+            }
+        }
+
+        // Heart Clicker Game
+        let clickerScore = 0;
+        let gameActive = false;
+
+        function startHeartClicker() {
+            clickerScore = 0;
+            gameActive = true;
+            document.getElementById('clickerBtn').disabled = true;
+            document.getElementById('clickerScore').textContent = 'Score: 0';
+            
+            let timeLeft = 10;
+            const timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('clickerTime').textContent = `Time: ${timeLeft}s`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    gameActive = false;
+                    document.getElementById('clickerBtn').disabled = false;
+                    alert(`⏰ Time's up! You clicked ${clickerScore} hearts! 💕`);
+                    document.getElementById('clickerTime').textContent = 'Time: 10s';
+                }
+            }, 1000);
+        }
+
+        function clickHeart(event) {
+            if (gameActive) {
+                clickerScore++;
+                document.getElementById('clickerScore').textContent = `Score: ${clickerScore}`;
+                
+                // Move the heart
+                const area = document.getElementById('heartClickerArea');
+                const btn = document.querySelector('.clicker-heart');
+                btn.style.left = Math.random() * 80 + '%';
+                btn.style.top = Math.random() * 80 + '%';
+            }
+        }
+
+        // Memory Game
+        const memoryEmojis = ['❤️', '💕', '💖', '💗', '💝', '💞', '❤️', '💕', '💖', '💗', '💝', '💞'];
+        let memoryFlipped = [];
+        let memoryMatches = 0;
+
+        function startMemoryGame() {
+            memoryFlipped = [];
+            memoryMatches = 0;
+            document.getElementById('memoryScore').textContent = 'Matches: 0/6';
+            
+            const shuffled = [...memoryEmojis].sort(() => Math.random() - 0.5);
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            
+            shuffled.forEach((emoji, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.innerHTML = '?';
+                card.onclick = () => flipMemoryCard(card, emoji, index);
+                grid.appendChild(card);
+            });
+        }
+
+        function flipMemoryCard(card, emoji, index) {
+            if (memoryFlipped.length < 2 && !card.classList.contains('flipped')) {
+                card.innerHTML = emoji;
+                card.classList.add('flipped');
+                memoryFlipped.push({ card, emoji, index });
+                
+                if (memoryFlipped.length === 2) {
+                    setTimeout(() => {
+                        if (memoryFlipped[0].emoji === memoryFlipped[1].emoji) {
+                            memoryMatches++;
+                            document.getElementById('memoryScore').textContent = `Matches: ${memoryMatches}/6`;
+                            memoryFlipped = [];
+                        } else {
+                            memoryFlipped.forEach(item => {
+                                item.card.innerHTML = '?';
+                                item.card.classList.remove('flipped');
+                            });
+                            memoryFlipped = [];
+                        }
+                    }, 500);
+                }
+            }
+        }
+
+        // Choice Questions
+        const choiceQuestions = [
+            {
+                question: "What's your favorite thing about me?",
+                options: ["Your smile", "Your laugh", "Your heart", "Everything"],
+                responses: ["I love your smile too! 😊", "Your laugh is music to my ears! 🎵", "Your heart is truly beautiful! ❤️", "I love everything about you! 😍"]
+            },
+            {
+                question: "Where would you want to go with me?",
+                options: ["Beach", "Mountains", "City", "Anywhere with you"],
+                responses: ["The beach sounds perfect! 🏖️", "Mountains would be amazing! ⛰️", "Let's explore the city! 🏙️", "Anywhere is perfect as long as we're together! 💕"]
+            },
+            {
+                question: "What's our greatest strength?",
+                options: ["Communication", "Laughter", "Trust", "Love"],
+                responses: ["We communicate so beautifully! 🗣️", "We laugh together all the time! 😂", "Trust is the foundation of us! 🏗️", "Our love is unbreakable! 💪"]
+            }
+        ];
+
+        let choiceIndex = 0;
+
+        function startChoiceQuestions() {
+            choiceIndex = 0;
+            showChoiceQuestion();
+        }
+
+        function showChoiceQuestion() {
+            const q = choiceQuestions[choiceIndex];
+            document.getElementById('choiceQuestion').textContent = q.question;
+            document.getElementById('choiceResponse').textContent = '';
+
+            const container = document.getElementById('choiceButtons');
+            container.innerHTML = '';
+            
+            q.options.forEach((option, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn choice-option';
+                btn.textContent = option;
+                btn.onclick = () => selectChoice(i, q.responses[i]);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectChoice(index, response) {
+            document.getElementById('choiceResponse').textContent = response;
+        }
+
+        function nextChoiceQuestion() {
+            choiceIndex++;
+            if (choiceIndex < choiceQuestions.length) {
+                showChoiceQuestion();
+            } else {
+                alert('🎉 Thanks for playing! You are amazing! 💕');
+                startChoiceQuestions();
+            }
+        }
+
+        // Initialize games on page load
+        window.addEventListener('load', () => {
+            startEmojiGame();
+            startMemoryGame();
+            startChoiceQuestions();
+        });
+    </script>
+</body>
+</html>

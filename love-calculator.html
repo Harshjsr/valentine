@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Calculator 💗</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="hearts-container"></div>
+    
+   
+
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Love Calculator</h1>
+            <p class="subtitle">Calculate the strength of our love 💕</p>
+        </header>
+
+        <section class="calculator-section">
+            <div class="calculator-box">
+                <div class="input-group">
+                    <label>Your Name</label>
+                    <input type="text" id="name1" placeholder="My name" value="Yours">
+                </div>
+                <div class="input-group">
+                    <label>Him Name</label>
+                    <input type="text" id="name2" placeholder="Her name" value="Mine">
+                </div>
+                <button class="btn btn-large" onclick="calculateLove()">Calculate Your Love ❤️</button>
+            </div>
+
+            <div id="resultDisplay" class="calculator-result hidden">
+                <div class="result-animation">
+                    <h2>Love Compatibility</h2>
+                    <div class="percentage-circle">
+                        <div class="percentage-value" id="percentValue">0%</div>
+                    </div>
+                    <h3 id="resultName"></h3>
+                    <p id="resultMessage"></p>
+                    <div class="love-hearts" id="loveHearts"></div>
+                    <button class="btn" onclick="resetCalculator()">Calculate Again</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Made with love and code on Valentine's Day 💕</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function calculateLove() {
+            const name1 = document.getElementById('name1').value.trim();
+            const name2 = document.getElementById('name2').value.trim();
+
+            if (!name1 || !name2) {
+                alert('Please enter both names!');
+                return;
+            }
+
+            // Fun calculation algorithm
+            const combined = (name1 + name2).toLowerCase();
+            let hash = 0;
+            
+            for (let i = 0; i < combined.length; i++) {
+                const char = combined.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+
+            let percentage = Math.abs(hash % 100) + 1;
+
+            // Always give high love percentage for the couple ;)
+            if ((name1.toLowerCase() === 'yours' && name2.toLowerCase() === 'mine') ||
+                (name1.toLowerCase() === 'mine' && name2.toLowerCase() === 'yours')) {
+                percentage = 100;
+            }
+
+            showResult(name1, name2, percentage);
+        }
+
+        function showResult(name1, name2, percentage) {
+            document.getElementById('resultDisplay').classList.remove('hidden');
+            
+            let percentDisplay = 0;
+            const interval = setInterval(() => {
+                if (percentDisplay <= percentage) {
+                    document.getElementById('percentValue').textContent = percentDisplay + '%';
+                    percentDisplay += 5;
+                } else {
+                    clearInterval(interval);
+                    showMessage(percentage, name1, name2);
+                }
+            }, 30);
+        }
+
+        function showMessage(percentage, name1, name2) {
+            document.getElementById('resultName').textContent = name1 + ' & ' + name2;
+            
+            const messages = [
+                "Oh no! The universe says it's complicated! 😅",
+                "This is a weak connection. Keep trying! 💪",
+                "Not quite there yet. The spark is building! 🔥",
+                "Getting warmer! There's definitely something here! 😊",
+                "Good vibes! You two could really work! 💕",
+                "Strong connection! The stars are aligning! ✨",
+                "Excellent match! You two are meant for each other! 💖",
+                "Amazing chemistry! High on passion and love! 🔥💕",
+                "Incredible match! You two are soulmates! 👼💕",
+                "PERFECT! 100% Pure Love! The stars have spoken! 💕💕💕"
+            ];
+
+            let messageIndex = Math.floor(percentage / 10);
+            if (messageIndex > messages.length - 1) messageIndex = messages.length - 1;
+
+            document.getElementById('resultMessage').textContent = messages[messageIndex];
+
+            // Create hearts based on percentage
+            const heartsContainer = document.getElementById('loveHearts');
+            heartsContainer.innerHTML = '';
+            const heartCount = Math.ceil(percentage / 20);
+            for (let i = 0; i < heartCount; i++) {
+                heartsContainer.innerHTML += '❤️ ';
+            }
+        }
+
+        function resetCalculator() {
+            document.getElementById('resultDisplay').classList.add('hidden');
+            document.getElementById('percentValue').textContent = '0%';
+        }
+    </script>
+</body>
+</html>

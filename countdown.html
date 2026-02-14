@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Countdown ⏰</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="hearts-container"></div>
+    
+ 
+
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Our Countdown</h1>
+            <p class="subtitle">Counting the moments we've been together ⏰</p>
+        </header>
+
+        <section class="countdown-section">
+            <div class="countdown-setup">
+                <div class="setup-card">
+                    <h3>Set Our Anniversary Date</h3>
+                    <div class="date-input">
+                        <label>When did we start our love story?</label>
+                        <input type="date" id="anniversaryDate" value="2024-02-14">
+                    </div>
+                    <button class="btn btn-large" onclick="setAnniversary()">Set Date 💕</button>
+                </div>
+            </div>
+
+            <div id="countdownDisplay" class="countdown-display">
+                <h2>Days We've Been Together</h2>
+                <div class="countdown-boxes">
+                    <div class="countdown-box">
+                        <div id="days" class="countdown-number">0</div>
+                        <p class="countdown-label">Days</p>
+                    </div>
+                    <div class="countdown-box">
+                        <div id="hours" class="countdown-number">0</div>
+                        <p class="countdown-label">Hours</p>
+                    </div>
+                    <div class="countdown-box">
+                        <div id="minutes" class="countdown-number">0</div>
+                        <p class="countdown-label">Minutes</p>
+                    </div>
+                    <div class="countdown-box">
+                        <div id="seconds" class="countdown-number">0</div>
+                        <p class="countdown-label">Seconds</p>
+                    </div>
+                </div>
+                <p class="countdown-message">❤️ Every moment with you is precious ❤️</p>
+            </div>
+
+            <div class="statistics-card">
+                <h3>Our Love Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <p class="stat-label">Total Days</p>
+                        <p id="totalDays" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-item">
+                        <p class="stat-label">Total Hours</p>
+                        <p id="totalHours" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-item">
+                        <p class="stat-label">Total Minutes</p>
+                        <p id="totalMinutes" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-item">
+                        <p class="stat-label">Total Seconds</p>
+                        <p id="totalSeconds" class="stat-value">0</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Made with love and code on Valentine's Day 💕</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function setAnniversary() {
+            const date = document.getElementById('anniversaryDate').value;
+            if (date) {
+                localStorage.setItem('anniversaryDate', date);
+                updateCountdown();
+            }
+        }
+
+        function updateCountdown() {
+            const anniversaryDate = localStorage.getItem('anniversaryDate');
+            if (!anniversaryDate) {
+                // Default to Valentine's Day 2024
+                localStorage.setItem('anniversaryDate', '2024-02-14');
+            }
+
+            const anniversary = new Date(localStorage.getItem('anniversaryDate')).getTime();
+            const now = new Date().getTime();
+            const difference = now - anniversary;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = days;
+                document.getElementById('hours').textContent = hours;
+                document.getElementById('minutes').textContent = minutes;
+                document.getElementById('seconds').textContent = seconds;
+
+                document.getElementById('totalDays').textContent = days;
+                document.getElementById('totalHours').textContent = Math.floor(difference / (1000 * 60 * 60));
+                document.getElementById('totalMinutes').textContent = Math.floor(difference / (1000 * 60));
+                document.getElementById('totalSeconds').textContent = Math.floor(difference / 1000);
+            }
+        }
+
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        
+        // Initial update
+        updateCountdown();
+    </script>
+</body>
+</html>

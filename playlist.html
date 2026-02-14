@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Playlist 🎵</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="hearts-container"></div>
+    
+   
+
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Our Love Playlist</h1>
+            <p class="subtitle">Songs that remind me of you 🎵</p>
+        </header>
+
+        <section class="playlist-section">
+            <div class="player-card">
+                <div class="player-display">
+                    <div class="now-playing" id="nowPlaying">
+                        <div class="song-icon">🎵</div>
+                        <div class="song-info">
+                            <h2 id="currentSong">Select a song</h2>
+                            <p id="currentArtist">by Artist</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="playlist">
+                    <h3>Playlist</h3>
+                    <div class="song-list">
+                        <div class="song-item" onclick="playSong(0, 'Perfect', 'Ed Sheeran', 'A perfect love song for a perfect person like you')">
+                            <span class="song-num">1</span>
+                            <div class="song-details">
+                                <p class="song-title">Perfect</p>
+                                <p class="song-artist">Ed Sheeran</p>
+                            </div>
+                            <span class="play-icon">▶️</span>
+                        </div>
+
+                        <div class="song-item" onclick="playSong(1, 'Thinking Out Loud', 'Ed Sheeran', 'Our love will last forever')">
+                            <span class="song-num">2</span>
+                            <div class="song-details">
+                                <p class="song-title">Thinking Out Loud</p>
+                                <p class="song-artist">Ed Sheeran</p>
+                            </div>
+                            <span class="play-icon">▶️</span>
+                        </div>
+
+                        <div class="song-item" onclick="playSong(2, 'All of Me', 'John Legend', 'I love all of you, every single part')">
+                            <span class="song-num">3</span>
+                            <div class="song-details">
+                                <p class="song-title">All of Me</p>
+                                <p class="song-artist">John Legend</p>
+                            </div>
+                            <span class="play-icon">▶️</span>
+                        </div>
+
+                        <div class="song-item" onclick="playSong(3, 'Make You Feel My Love', 'Adele', 'Love so deep it\'s immeasurable')">
+                            <span class="song-num">4</span>
+                            <div class="song-details">
+                                <p class="song-title">Make You Feel My Love</p>
+                                <p class="song-artist">Adele</p>
+                            </div>
+                            <span class="play-icon">▶️</span>
+                        </div>
+
+                        <div class="song-item" onclick="playSong(4, 'Best Day of My Life', 'American Authors', 'Every day with you is the best')">
+                            <span class="song-num">5</span>
+                            <div class="song-details">
+                                <p class="song-title">Best Day of My Life</p>
+                                <p class="song-artist">American Authors</p>
+                            </div>
+                            <span class="play-icon">▶️</span>
+                        </div>
+
+                        <div class="song-item" onclick="playSong(5, 'I Will Always Love You', 'Whitney Houston', 'Forever love, forever devotion')">
+                            <span class="song-num">6</span>
+                            <div class="song-details">
+                                <p class="song-title">I Will Always Love You</p>
+                                <p class="song-artist">Whitney Houston</p>
+                            </div>
+                            <span class="play-icon">▶️</span>
+                        </div>
+
+                        <div class="song-item" onclick="playSong(6, 'Lover', 'Taylor Swift', 'You are my best friend and my lover')">
+                            <span class="song-num">7</span>
+                            <div class="song-details">
+                                <p class="song-title">Lover</p>
+                                <p class="song-artist">Taylor Swift</p>
+                            </div>
+                            <span class="play-icon">▶️</span>
+                        </div>
+
+                        <div class="song-item" onclick="playSong(7, 'A Thousand Years', 'Christina Perri', 'I\'ll love you for a thousand years')">
+                            <span class="song-num">8</span>
+                            <div class="song-details">
+                                <p class="song-title">A Thousand Years</p>
+                                <p class="song-artist">Christina Perri</p>
+                            </div>
+                            <span class="play-icon">▶️</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="playlist-message">
+                <h3>Why these songs?</h3>
+                <p>Each of these songs reminds me of you and the love we share. They capture the feelings I have for you – the passion, the tenderness, and the forever kind of love. Listen to them and know that every word resonates with my heart for you. 💕</p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Made with love and code on Valentine's Day 💕</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function playSong(index, title, artist, description) {
+            document.getElementById('currentSong').textContent = title;
+            document.getElementById('currentArtist').textContent = `by ${artist}`;
+            
+            // Highlight the selected song
+            document.querySelectorAll('.song-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+
+            // Show a message about the song
+            alert(`Now playing: ${title}\n\n${description}\n\n💕 This song is for you 💕`);
+        }
+    </script>
+</body>
+</html>

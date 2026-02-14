@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day - Home 💕</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background animation -->
+    <div class="hearts-container"></div>
+    
+    <!-- Navigation -->
+ 
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">Happy Valentine's Day</h1>
+            <p class="subtitle">A special collection of love for you 💕</p>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div class="welcome-card">
+                <h2>Welcome to Your Love Story 💖</h2>
+                <p>This website is dedicated to celebrating our special love. 
+                   Explore different pages filled with memories, games, and romantic surprises!</p>
+            </div>
+        </section>
+
+        <!-- Features Grid -->
+        <section class="features">
+            <h2 class="section-title">Explore Our Love Journey</h2>
+            <div class="features-grid">
+                <div class="feature-card" onclick="window.location.href='love-letter.html'">
+                    <div class="feature-icon">💌</div>
+                    <h3>Love Letter</h3>
+                    <p>Read my heartfelt message</p>
+                </div>
+
+                <div class="feature-card" onclick="window.location.href='memory-gallery.html'">
+                    <div class="feature-icon">📸</div>
+                    <h3>Memory Gallery</h3>
+                    <p>Our beautiful moments together</p>
+                </div>
+
+                <div class="feature-card" onclick="window.location.href='love-quiz.html'">
+                    <div class="feature-icon">💝</div>
+                    <h3>Love Quiz</h3>
+                    <p>Test your knowledge about us</p>
+                </div>
+
+                <div class="feature-card" onclick="window.location.href='love-calculator.html'">
+                    <div class="feature-icon">💗</div>
+                    <h3>Love Calculator</h3>
+                    <p>Calculate our love percentage</p>
+                </div>
+
+                <div class="feature-card" onclick="window.location.href='date-ideas.html'">
+                    <div class="feature-icon">🍷</div>
+                    <h3>Date Ideas</h3>
+                    <p>Creative things we can do together</p>
+                </div>
+
+                <div class="feature-card" onclick="window.location.href='playlist.html'">
+                    <div class="feature-icon">🎵</div>
+                    <h3>Love Playlist</h3>
+                    <p>Songs that remind me of you</p>
+                </div>
+
+                <div class="feature-card" onclick="window.location.href='countdown.html'">
+                    <div class="feature-icon">⏰</div>
+                    <h3>Our Countdown</h3>
+                    <p>Days we've been together</p>
+                </div>
+
+                <div class="feature-card" onclick="window.location.href='interactive-game.html'">
+                    <div class="feature-icon">🎮</div>
+                    <h3>Interactive Game</h3>
+                    <p>Fun games about our love</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Interactive Section -->
+        <section class="quick-interactive">
+            <h2>Quick Love Message</h2>
+            <div class="heart-buttons">
+                <button class="heart-btn quick-btn" onclick="showQuickMessage('You are my sunshine! ☀️')">❤️</button>
+                <button class="heart-btn quick-btn" onclick="showQuickMessage('I love you so much! 😍')">💕</button>
+                <button class="heart-btn quick-btn" onclick="showQuickMessage('Forever with you! 💕')">💖</button>
+                <button class="heart-btn quick-btn" onclick="showQuickMessage('You make me happy! 🌟')">💗</button>
+            </div>
+            <div id="quickMessage" class="quick-message"></div>
+        </section>
+
+        <!-- Valentine Proposal Section -->
+        <section class="game-section" id="proposalSection">
+            <h2>Will you be my Valentine? 💝</h2>
+            <div class="game-buttons">
+                <button class="btn yes-btn" id="yesBtn">YES! 😍</button>
+                <button class="btn no-btn" id="noBtn">No...</button>
+            </div>
+        </section>
+
+        <!-- Celebration Section -->
+        <section class="final-message" id="celebrationSection">
+            <div id="finalContent" class="final-content hidden">
+                <h2>🎉 YES! I KNEW IT! 🎉</h2>
+                <p>You are the best decision I ever made!</p>
+                <div class="celebration-hearts">❤️ 💕 💖 💗 💝</div>
+                <button class="btn reset-btn" id="resetBtn">Ask Again</button>
+            </div>
+        </section>
+
+        <!-- Confetti -->
+        <div id="confetti"></div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with love and code on Valentine's Day 💕</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function showQuickMessage(message) {
+            const display = document.getElementById('quickMessage');
+            display.innerHTML = '<div class="quick-msg-content">' + message + '</div>';
+        }
+
+        // Valentine Proposal Logic
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const proposalSection = document.getElementById('proposalSection');
+        const celebrationSection = document.getElementById('celebrationSection');
+        const finalContent = document.getElementById('finalContent');
+        const resetBtn = document.getElementById('resetBtn');
+
+        // Hide celebration section initially
+        celebrationSection.style.display = 'none';
+
+        yesBtn.addEventListener('click', function() {
+            proposalSection.style.display = 'none';
+            celebrationSection.style.display = 'block';
+            finalContent.classList.remove('hidden');
+            createConfetti();
+        });
+
+        noBtn.addEventListener('click', function() {
+            const randomX = (Math.random() - 0.5) * 200;
+            const randomY = (Math.random() - 0.5) * 200;
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        });
+
+        resetBtn.addEventListener('click', function() {
+            proposalSection.style.display = 'block';
+            celebrationSection.style.display = 'none';
+            finalContent.classList.add('hidden');
+            noBtn.style.transform = 'translate(0, 0)';
+        });
+
+        function createConfetti() {
+            const confettiContainer = document.getElementById('confetti');
+            const confettiPieces = 50;
+            const colors = ['#ff1493', '#ff69b4', '#ff69b4', '#ffc0cb', '#ff1493'];
+            
+            for (let i = 0; i < confettiPieces; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.delay = (Math.random() * 0.5) + 's';
+                
+                const size = Math.random() * 10 + 5;
+                piece.style.width = size + 'px';
+                piece.style.height = size + 'px';
+                
+                confettiContainer.appendChild(piece);
+                
+                setTimeout(() => piece.remove(), 3500);
+            }
+        }
+    </script>
+</body>
+</html>
